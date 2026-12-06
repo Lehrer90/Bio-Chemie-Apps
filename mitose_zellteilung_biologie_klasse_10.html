@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mitose &amp; Zellteilung – Biologie Klasse 10</title>
+  <style>
+    :root {
+      --primary: #1B7A58;
+      --primary-dark: #145B42;
+      --accent-bg: #E8F5E9;
+      --bg-page: #F4F6F8;
+      --card-bg: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-title-wrap {
+      flex: 1;
+      padding-right: 8px;
+    }
+
+    .subject-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Toggle Labels Button in Header */
+    .label-toggle-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .label-toggle-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border-color: #FFFFFF;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-height: 46px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--accent-bg);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Main Content */
+    main {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Phase Title Bar */
+    .phase-header-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .phase-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .phase-counter {
+      background: var(--accent-bg);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Phase Stepper Pills */
+    .stepper-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .step-pill {
+      flex: 1;
+      min-height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .step-pill.active {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+      color: var(--primary-dark);
+    }
+
+    /* Cell Stage Card */
+    .stage-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #cellSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Navigation Controls (Prev - Play/Pause - Next) */
+    .controls-bar {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .nav-btn {
+      flex: 1;
+      min-height: 52px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      background: var(--accent-bg);
+      border-color: var(--primary);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .play-btn {
+      flex: 1.3;
+      min-height: 52px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(27, 122, 88, 0.25);
+    }
+
+    .play-btn.playing {
+      background: #B45309;
+      box-shadow: 0 2px 5px rgba(180, 83, 9, 0.25);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Compact Color Legend (Visual Only) */
+    .legend-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Quiz Tab Styles */
+    .quiz-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      user-select: text;
+    }
+
+    .quiz-nav-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .quiz-pill {
+      flex: 1;
+      min-height: 44px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .quiz-pill.current {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+      color: var(--primary-dark);
+    }
+
+    .quiz-pill.done {
+      border-color: #15803D;
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .quiz-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      color: var(--text-main);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-opt-btn {
+      min-height: 48px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+      font-weight: 600;
+    }
+
+    .quiz-bullet {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .quiz-opt-btn.selected .quiz-bullet {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .quiz-submit-btn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-next-btn {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #14532D;
+    }
+
+    .quiz-feedback.err {
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #7F1D1D;
+    }
+
+    .order-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .order-slot-btn {
+      min-height: 46px;
+      width: 100%;
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius);
+      background: #F8FAFC;
+      padding: 8px 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .order-slot-btn.filled {
+      border-style: solid;
+      background: var(--accent-bg);
+    }
+
+    /* Confetti Overlay & Celebration Banner */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .mastery-banner {
+      margin-top: 12px;
+      padding: 14px 12px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #1B7A58, #0D9488);
+      color: #FFFFFF;
+      text-align: center;
+      font-size: 16.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(27, 122, 88, 0.3);
+      animation: popCelebrate 0.45s ease-out;
+    }
+
+    @keyframes popCelebrate {
+      0% { transform: scale(0.9); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="header-title-wrap">
+        <div class="subject-badge">Biologie · Klasse 10 · Zellbiologie</div>
+        <h1>Mitose &amp; Zellteilung</h1>
+      </div>
+      <button type="button" class="label-toggle-btn active" id="toggleLabelsBtn" aria-pressed="true">
+        <span id="eyeIcon">◉</span> Beschriftung
+      </button>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" id="tabExploreBtn" role="tab" aria-selected="true">1. Phasen erkunden</button>
+      <button type="button" class="tab-btn" id="tabQuizBtn" role="tab" aria-selected="false">2. Wissenstest</button>
+    </nav>
+
+    <!-- TAB 1: EXPLORE -->
+    <main id="panelExplore" class="tab-panel active">
+      <!-- Phase Designation -->
+      <div class="phase-header-card">
+        <h2 class="phase-title" id="phaseTitle">Interphase (vor Teilung)</h2>
+        <span class="phase-counter" id="phaseCounter">1 / 6</span>
+      </div>
+
+      <!-- Quick Phase Pills -->
+      <div class="stepper-row" role="tablist" aria-label="Phasenauswahl">
+        <button type="button" class="step-pill active" data-step="0">Inter</button>
+        <button type="button" class="step-pill" data-step="1">Pro</button>
+        <button type="button" class="step-pill" data-step="2">Meta</button>
+        <button type="button" class="step-pill" data-step="3">Ana</button>
+        <button type="button" class="step-pill" data-step="4">Telo</button>
+        <button type="button" class="step-pill" data-step="5">Teilung</button>
+      </div>
+
+      <!-- Interactive Cell SVG Canvas -->
+      <div class="stage-card">
+        <svg id="cellSvg" viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematische Darstellung der Mitose-Phase"></svg>
+      </div>
+
+      <!-- Arrow & Play Controls -->
+      <div class="controls-bar">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="Vorherige Phase">◀</button>
+        <button type="button" class="play-btn" id="playBtn" aria-label="Animation abspielen oder pausieren">
+          <span id="playIcon">▶</span> <span id="playText">Play</span>
+        </button>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="Nächste Phase">▶</button>
+      </div>
+
+      <!-- Minimal Color Key -->
+      <div class="legend-card" id="legendCard">
+        <div class="legend-item">
+          <span class="swatch" style="background:#2563EB;"></span> Chromosom (väterlich)
+        </div>
+        <div class="legend-item">
+          <span class="swatch" style="background:#DC2626;"></span> Chromosom (mütterlich)
+        </div>
+        <div class="legend-item">
+          <span class="swatch" style="background:#D97706;"></span> Zentrosom / Spindel
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: WISSENSTEST -->
+    <main id="panelQuiz" class="tab-panel">
+      <div class="quiz-nav-row" id="quizNavRow"></div>
+      <section class="quiz-card" id="quizCard"></section>
+    </main>
+  </div>
+
+  <script>
+    // --- PHASE DEFINITIONS (6 KEY STAGES: 0.0 to 5.0) ---
+    const PHASES = [
+      { name: "Interphase (G₂)" },
+      { name: "Prophase" },
+      { name: "Metaphase" },
+      { name: "Anaphase" },
+      { name: "Telophase" },
+      { name: "Cytokinese (Zellteilung)" }
+    ];
+
+    // --- STATE ---
+    let currentPos = 0;        // Continuous float from 0 to 5
+    let targetPos = 0;         // Discrete target step 0..5 when stepping
+    let isPlaying = false;     // Continuous play mode
+    let showLabels = true;     // Toggle labels & callout lines
+    let lastTimestamp = null;
+
+    // --- MATH HELPERS ---
+    function clamp01(t) {
+      return Math.max(0, Math.min(1, t));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * clamp01(t);
+    }
+
+    function smoothstep(t) {
+      const x = clamp01(t);
+      return x * x * (3 - 2 * x);
+    }
+
+    // --- CHROMOSOME & CHROMATID SVG HELPERS ---
+    // Two-chromatid chromosome (X-shape) centered at (x, y), rotated by deg
+    function drawTwoChromatid(x, y, deg, scale, color, strokeColor) {
+      const s = scale;
+      return `
+        <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${s.toFixed(2)})">
+          <!-- Left Chromatid -->
+          <path d="M -9 -22 C -5 -10, -3 -4, -2 0 C -3 4, -5 10, -9 22"
+                stroke="${color}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Right Chromatid -->
+          <path d="M 9 -22 C 5 -10, 3 -4, 2 0 C 3 4, 5 10, 9 22"
+                stroke="${color}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Centromere -->
+          <circle cx="0" cy="0" r="3.4" fill="#FFFFFF" stroke="${strokeColor}" stroke-width="1.8"/>
+        </g>
+      `;
+    }
+
+    // Single-chromatid chromosome (V/rod shape) centered at (x, y), pointing toward pole
+    function drawSingleChromatid(x, y, dirSign, scale, color, strokeColor) {
+      // dirSign: -1 (pulled left toward x=68), +1 (pulled right toward x=332)
+      const s = scale;
+      const armX = -dirSign * 14;
+      return `
+        <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${s.toFixed(2)})">
+          <path d="M ${armX} -15 C ${armX * 0.4} -6, 0 -2, 0 0 C 0 2, ${armX * 0.4} 6, ${armX} 15"
+                stroke="${color}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <circle cx="0" cy="0" r="3.2" fill="#FFFFFF" stroke="${strokeColor}" stroke-width="1.8"/>
+        </g>
+      `;
+    }
+
+    // Centrosome (pair of centrioles + aster rays)
+    function drawCentrosome(x, y) {
+      return `
+        <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          <circle cx="0" cy="0" r="11" fill="#FEF3C7" opacity="0.85"/>
+          <line x1="-13" y1="0" x2="13" y2="0" stroke="#F59E0B" stroke-width="1.4"/>
+          <line x1="0" y1="-13" x2="0" y2="13" stroke="#F59E0B" stroke-width="1.4"/>
+          <line x1="-9" y1="-9" x2="9" y2="9" stroke="#F59E0B" stroke-width="1.4"/>
+          <line x1="-9" y1="9" x2="9" y2="-9" stroke="#F59E0B" stroke-width="1.4"/>
+          <rect x="-5" y="-2.5" width="7" height="3.2" rx="1" fill="#B45309"/>
+          <rect x="0.5" y="-5" width="3.2" height="7" rx="1" fill="#D97706"/>
+        </g>
+      `;
+    }
+
+    // --- CALLOUT LABEL HELPER ---
+    function drawCallout(anchorX, anchorY, boxAnchorX, textY, label, align = "start") {
+      // Computes a clean centered text pill + thin leader line with dot at target
+      const padX = 7;
+      const charW = 6.5;
+      const boxW = label.length * charW + padX * 2;
+      const boxH = 20;
+      let rectX = boxAnchorX;
+      if (align === "middle") rectX = boxAnchorX - boxW / 2;
+      if (align === "end") rectX = boxAnchorX - boxW;
+
+      const textCenterX = rectX + boxW / 2;
+      const lineEndX = align === "end" ? rectX + boxW : (align === "middle" ? textCenterX : rectX);
+
+      return `
+        <g class="callout-group">
+          <polyline points="${anchorX.toFixed(1)},${anchorY.toFixed(1)} ${lineEndX.toFixed(1)},${textY.toFixed(1)}"
+                    stroke="#475569" stroke-width="1.0" fill="none"/>
+          <circle cx="${anchorX.toFixed(1)}" cy="${anchorY.toFixed(1)}" r="2.6" fill="#1E293B" stroke="#FFFFFF" stroke-width="0.9"/>
+          <rect x="${rectX.toFixed(1)}" y="${(textY - 13).toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}"
+                rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#94A3B8" stroke-width="1"/>
+          <text x="${textCenterX.toFixed(1)}" y="${(textY + 1).toFixed(1)}" text-anchor="middle"
+                font-size="11.5" font-weight="700" fill="#0F172A">${label}</text>
+        </g>
+      `;
+    }
+
+    // --- MAIN RENDER FUNCTION FOR CONTINUOUS POSITION p in [0..5] ---
+    function renderCell(p) {
+      const svg = document.getElementById("cellSvg");
+
+      // Center of stage: (200, 185)
+      const cx = 200;
+      const cy = 185;
+
+      // 1. CELL MEMBRANE & CYTOPLASM MORPHING
+      // p=0..4: oval cell (stretches horizontally in Anaphase/Telophase); p=4..5: constriction -> two daughter cells
+      const stretch = smoothstep(p - 2.5) * 18;
+      const pinch = smoothstep(p - 4.0); // 0 at Telophase -> 1 at Cytokinesis complete
+
+      const leftCenter = cx - 82 * pinch;
+      const rightCenter = cx + 82 * pinch;
+      const rxSingle = 152 + stretch;
+      const rySingle = 112 - stretch * 0.25;
+
+      let cellBodySvg = "";
+      if (pinch < 0.05) {
+        cellBodySvg = `
+          <ellipse cx="${cx}" cy="${cy}" rx="${rxSingle.toFixed(1)}" ry="${rySingle.toFixed(1)}"
+                   fill="#ECFDF5" stroke="#1B7A58" stroke-width="3.5"/>
+        `;
+      } else if (pinch < 0.92) {
+        // Constricted dumbbell shape (Teilungsfurche)
+        const waistY = lerp(110, 12, pinch);
+        const outerX = lerp(168, 174, pinch);
+        const lobeTop = cy - lerp(110, 84, pinch);
+        const lobeBot = cy + lerp(110, 84, pinch);
+        const leftApex = cx - outerX;
+        const rightApex = cx + outerX;
+        const d = `
+          M ${cx} ${cy - waistY}
+          C ${cx - 45} ${cy - waistY}, ${cx - 60} ${lobeTop}, ${cx - 95} ${lobeTop}
+          C ${leftApex + 10} ${lobeTop}, ${leftApex} ${cy - 45}, ${leftApex} ${cy}
+          C ${leftApex} ${cy + 45}, ${leftApex + 10} ${lobeBot}, ${cx - 95} ${lobeBot}
+          C ${cx - 60} ${lobeBot}, ${cx - 45} ${cy + waistY}, ${cx} ${cy + waistY}
+          C ${cx + 45} ${cy + waistY}, ${cx + 60} ${lobeBot}, ${cx + 95} ${lobeBot}
+          C ${rightApex - 10} ${lobeBot}, ${rightApex} ${cy + 45}, ${rightApex} ${cy}
+          C ${rightApex} ${cy - 45}, ${rightApex - 10} ${lobeTop}, ${cx + 95} ${lobeTop}
+          C ${cx + 60} ${lobeTop}, ${cx + 45} ${cy - waistY}, ${cx} ${cy - waistY}
+          Z
+        `;
+        cellBodySvg = `<path d="${d}" fill="#ECFDF5" stroke="#1B7A58" stroke-width="3.5" stroke-linejoin="round"/>`;
+      } else {
+        // Two separated daughter cells
+        cellBodySvg = `
+          <ellipse cx="${leftCenter}" cy="${cy}" rx="82" ry="84" fill="#ECFDF5" stroke="#1B7A58" stroke-width="3.5"/>
+          <ellipse cx="${rightCenter}" cy="${cy}" rx="82" ry="84" fill="#ECFDF5" stroke="#1B7A58" stroke-width="3.5"/>
+        `;
+      }
+
+      // 2. NUCLEUS MEMBRANE (KERNHÜLLE)
+      // Dissolves during Prophase (p: 0.2 -> 1.3), reforms in Telophase (p: 3.7 -> 4.8)
+      let nucleusSvg = "";
+      if (p < 1.5) {
+        const nucAlpha = 1 - smoothstep((p - 0.2) / 1.1);
+        const dash = p > 0.15 ? 'stroke-dasharray="6 5"' : '';
+        if (nucAlpha > 0.02) {
+          nucleusSvg = `
+            <circle cx="${cx}" cy="${cy}" r="58" fill="#D1FAE5" fill-opacity="${(nucAlpha * 0.55).toFixed(2)}"
+                    stroke="#0F766E" stroke-width="2.4" stroke-opacity="${nucAlpha.toFixed(2)}" ${dash}/>
+          `;
+        }
+      }
+      if (p > 3.6) {
+        const nucReAlpha = smoothstep((p - 3.6) / 1.0);
+        const dash = p < 4.7 ? 'stroke-dasharray="6 5"' : '';
+        const nLeftX = lerp(cx - 88, leftCenter, smoothstep(p - 4.0));
+        const nRightX = lerp(cx + 88, rightCenter, smoothstep(p - 4.0));
+        nucleusSvg += `
+          <circle cx="${nLeftX.toFixed(1)}" cy="${cy}" r="42" fill="#D1FAE5" fill-opacity="${(nucReAlpha * 0.55).toFixed(2)}"
+                  stroke="#0F766E" stroke-width="2.2" stroke-opacity="${nucReAlpha.toFixed(2)}" ${dash}/>
+          <circle cx="${nRightX.toFixed(1)}" cy="${cy}" r="42" fill="#D1FAE5" fill-opacity="${(nucReAlpha * 0.55).toFixed(2)}"
+                  stroke="#0F766E" stroke-width="2.2" stroke-opacity="${nucReAlpha.toFixed(2)}" ${dash}/>
+        `;
+      }
+
+      // 3. CENTROSOMES (ZENTROSOMEN / SPINDELPOLE)
+      // Interphase (p=0): duplicated pair near top of nucleus -> migrate to opposite poles during Prophase (p=0..1.5)
+      const poleMove = smoothstep(Math.min(1, p / 1.4));
+      const poleLeftX = lerp(cx - 14, 66, poleMove) - smoothstep(p - 4.0) * 14;
+      const poleLeftY = lerp(cy - 68, cy, poleMove);
+      const poleRightX = lerp(cx + 14, 334, poleMove) + smoothstep(p - 4.0) * 14;
+      const poleRightY = lerp(cy - 68, cy, poleMove);
+
+      const centrosomesSvg = drawCentrosome(poleLeftX, poleLeftY) + drawCentrosome(poleRightX, poleRightY);
+
+      // 4. SPINDLE FIBERS (SPINDELFASERN)
+      // Appear in Prophase (p=0.5..1.5), full in Metaphase/Anaphase (p=1.5..3.5), fade in Telophase (p=3.5..4.4)
+      let spindleAlpha = 0;
+      if (p >= 0.4 && p <= 4.4) {
+        if (p < 1.5) spindleAlpha = smoothstep((p - 0.4) / 1.1);
+        else if (p > 3.5) spindleAlpha = 1 - smoothstep((p - 3.5) / 0.9);
+        else spindleAlpha = 1;
+      }
+
+      // 4 Chromosomes (2 homologous pairs: Blue = paternal, Red = maternal; 1 long, 1 short)
+      // Y positions in Metaphase equatorial plate:
+      const metaY = [132, 167, 203, 238];
+      const chromColors = [
+        { fill: "#2563EB", stroke: "#1E3A8A", scale: 0.95 }, // Long blue
+        { fill: "#DC2626", stroke: "#7F1D1D", scale: 0.95 }, // Long red
+        { fill: "#2563EB", stroke: "#1E3A8A", scale: 0.72 }, // Short blue
+        { fill: "#DC2626", stroke: "#7F1D1D", scale: 0.72 }  // Short red
+      ];
+
+      // Interphase chromatin threads (p < 0.85)
+      let chromatinSvg = "";
+      if (p < 0.85) {
+        const cAlpha = 1 - smoothstep(p / 0.85);
+        chromatinSvg = `
+          <g opacity="${cAlpha.toFixed(2)}" fill="none" stroke-linecap="round">
+            <path d="M 168 165 C 185 142, 225 148, 212 172 C 198 192, 172 182, 195 205" stroke="#2563EB" stroke-width="2.6"/>
+            <path d="M 228 160 C 205 155, 180 175, 205 190 C 232 204, 224 218, 188 214" stroke="#DC2626" stroke-width="2.6"/>
+            <path d="M 176 196 C 192 178, 220 185, 226 172" stroke="#2563EB" stroke-width="2.2"/>
+            <path d="M 182 156 C 196 170, 215 162, 232 186" stroke="#DC2626" stroke-width="2.2"/>
+          </g>
+        `;
+      }
+
+      // Telophase / Cytokinesis decondensing chromatin in daughter nuclei (p > 4.2)
+      let daughterChromatinSvg = "";
+      if (p > 4.2) {
+        const dAlpha = smoothstep((p - 4.2) / 0.75);
+        const nLeftX = lerp(cx - 88, leftCenter, smoothstep(p - 4.0));
+        const nRightX = lerp(cx + 88, rightCenter, smoothstep(p - 4.0));
+        daughterChromatinSvg = `
+          <g opacity="${dAlpha.toFixed(2)}" fill="none" stroke-linecap="round">
+            <path d="M ${nLeftX - 18} 170 C ${nLeftX} 154, ${nLeftX + 18} 166, ${nLeftX - 6} 186 C ${nLeftX - 20} 200, ${nLeftX + 14} 206, ${nLeftX + 18} 192" stroke="#2563EB" stroke-width="2.4"/>
+            <path d="M ${nLeftX + 14} 164 C ${nLeftX - 10} 168, ${nLeftX - 14} 192, ${nLeftX + 12} 198" stroke="#DC2626" stroke-width="2.4"/>
+            <path d="M ${nRightX - 18} 170 C ${nRightX} 154, ${nRightX + 18} 166, ${nRightX - 6} 186 C ${nRightX - 20} 200, ${nRightX + 14} 206, ${nRightX + 18} 192" stroke="#2563EB" stroke-width="2.4"/>
+            <path d="M ${nRightX + 14} 164 C ${nRightX - 10} 168, ${nRightX - 14} 192, ${nRightX + 12} 198" stroke="#DC2626" stroke-width="2.4"/>
+          </g>
+        `;
+      }
+
+      // Condensed chromosomes (p: 0.35 -> 4.55)
+      let chromosomesSvg = "";
+      let spindleSvg = "";
+
+      if (spindleAlpha > 0.02) {
+        // Polar spindle fibers
+        spindleSvg += `
+          <g opacity="${(spindleAlpha * 0.55).toFixed(2)}" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3" fill="none">
+            <path d="M ${poleLeftX} ${poleLeftY} Q ${cx} 102 ${poleRightX} ${poleRightY}"/>
+            <path d="M ${poleLeftX} ${poleLeftY} Q ${cx} 268 ${poleRightX} ${poleRightY}"/>
+          </g>
+        `;
+      }
+
+      // Equatorial plane dotted guide in Metaphase (p around 2)
+      if (p > 1.5 && p < 2.6) {
+        const eqAlpha = 1 - Math.abs(p - 2.0) / 0.6;
+        if (eqAlpha > 0) {
+          spindleSvg += `
+            <line x1="${cx}" y1="95" x2="${cx}" y2="275" stroke="#64748B" stroke-width="1.4"
+                  stroke-dasharray="4 4" opacity="${(eqAlpha * 0.65).toFixed(2)}"/>
+          `;
+        }
+      }
+
+      if (p >= 0.35 && p <= 4.65) {
+        let condAlpha = 1;
+        if (p < 0.95) condAlpha = smoothstep((p - 0.35) / 0.6);
+        else if (p > 4.1) condAlpha = 1 - smoothstep((p - 4.1) / 0.55);
+
+        // Scattered Prophase positions
+        const proPos = [
+          { x: 176, y: 158, rot: -28 },
+          { x: 222, y: 164, rot: 35 },
+          { x: 180, y: 208, rot: 24 },
+          { x: 218, y: 212, rot: -32 }
+        ];
+
+        const tToMeta = smoothstep((p - 1.0) / 1.0); // 0 in Prophase -> 1 in Metaphase
+
+        let innerChroms = "";
+        let kinetochoreFibers = "";
+
+        for (let i = 0; i < 4; i++) {
+          const c = chromColors[i];
+          const curX = lerp(proPos[i].x, cx, tToMeta);
+          const curY = lerp(proPos[i].y, metaY[i], tToMeta);
+          const curRot = lerp(proPos[i].rot, 0, tToMeta);
+
+          if (p < 2.15) {
+            // Two-chromatid chromosomes intact
+            innerChroms += drawTwoChromatid(curX, curY, curRot, c.scale, c.fill, c.stroke);
+            if (spindleAlpha > 0.02) {
+              kinetochoreFibers += `
+                <line x1="${poleLeftX.toFixed(1)}" y1="${poleLeftY.toFixed(1)}" x2="${(curX - 2).toFixed(1)}" y2="${curY.toFixed(1)}"
+                      stroke="#D97706" stroke-width="1.6"/>
+                <line x1="${poleRightX.toFixed(1)}" y1="${poleRightY.toFixed(1)}" x2="${(curX + 2).toFixed(1)}" y2="${curY.toFixed(1)}"
+                      stroke="#D97706" stroke-width="1.6"/>
+              `;
+            }
+          } else {
+            // Anaphase & Telophase: Sister chromatids separated & pulled to poles!
+            const sepT = smoothstep((p - 2.15) / 1.35); // 0 at start of Anaphase -> 1 at Telophase
+            const groupT = smoothstep((p - 3.4) / 0.8);  // Cluster inside reforming nuclei
+            const nLeftX = lerp(cx - 88, leftCenter, smoothstep(p - 4.0));
+            const nRightX = lerp(cx + 88, rightCenter, smoothstep(p - 4.0));
+
+            const leftX = lerp(cx - 8, nLeftX, sepT);
+            const rightX = lerp(cx + 8, nRightX, sepT);
+            const targetClusterY = cy + (i - 1.5) * lerp(34, 15, groupT);
+
+            innerChroms += drawSingleChromatid(leftX, targetClusterY, -1, c.scale, c.fill, c.stroke);
+            innerChroms += drawSingleChromatid(rightX, targetClusterY, +1, c.scale, c.fill, c.stroke);
+
+            if (spindleAlpha > 0.02) {
+              kinetochoreFibers += `
+                <line x1="${poleLeftX.toFixed(1)}" y1="${poleLeftY.toFixed(1)}" x2="${leftX.toFixed(1)}" y2="${targetClusterY.toFixed(1)}"
+                      stroke="#D97706" stroke-width="1.6"/>
+                <line x1="${poleRightX.toFixed(1)}" y1="${poleRightY.toFixed(1)}" x2="${rightX.toFixed(1)}" y2="${targetClusterY.toFixed(1)}"
+                      stroke="#D97706" stroke-width="1.6"/>
+              `;
+            }
+          }
+        }
+
+        if (spindleAlpha > 0.02) {
+          spindleSvg += `<g opacity="${spindleAlpha.toFixed(2)}">${kinetochoreFibers}</g>`;
+        }
+        chromosomesSvg = `<g opacity="${condAlpha.toFixed(2)}">${innerChroms}</g>`;
+      }
+      // 5. LABELS & CALLOUT LINES (Clean, centered text in boxes, non-overlapping lines)
+      let labelsSvg = "";
+      if (showLabels) {
+        const nearest = Math.round(p);
+        if (nearest === 0) {
+          // Interphase: Zellmembran, Spindelapparat, Zellkern-Hülle, DNA (ohne Zellplasma)
+          labelsSvg = `
+            ${drawCallout(108, 95, 16, 26, "Zellmembran", "start")}
+            ${drawCallout(214, 117, 384, 26, "Spindelapparat", "end")}
+            ${drawCallout(154, 222, 16, 326, "Zellkern-Hülle", "start")}
+            ${drawCallout(222, 206, 384, 326, "DNA", "end")}
+          `;
+        } else if (nearest === 1) {
+          // Prophase:
+          // poleMove = smoothstep(1 / 1.4) = smoothstep(0.7142857) = 0.80272
+          // poleLeftX = lerp(186, 66, 0.80272) = 89.67, poleLeftY = lerp(117, 185, 0.80272) = 171.59 (Zentrosom-Radius = 11 -> Rand oben links bei x=81.5, y=164.2)
+          // poleRightX = lerp(214, 334, 0.80272) = 310.33, poleRightY = 171.59
+          // Chromosom 2 (i=1): x = 222, y = 164 -> rechte Spindelfaser von (224, 164) nach (310.33, 171.59); Mittelpunkt exakt bei x=267.2, y=167.8
+          labelsSvg = `
+            ${drawCallout(81.5, 164.2, 16, 26, "Spindelpol", "start")}
+            ${drawCallout(267.2, 167.8, 384, 26, "Spindelfasern", "end")}
+            ${drawCallout(176, 208, 16, 326, "2-Chromatid-Chromosom", "start")}
+            ${drawCallout(218, 240, 384, 326, "Kernhülle löst sich auf", "end")}
+          `;
+        } else if (nearest === 2) {
+          // Metaphase: Spindelfasern zeigen auf rechte Fasern, Centromer mit C
+          labelsSvg = `
+            ${drawCallout(66, 185, 16, 26, "Spindelpol", "start")}
+            ${drawCallout(200, 102, 200, 26, "Äquatorialebene", "middle")}
+            ${drawCallout(268, 158, 384, 26, "Spindelfasern", "end")}
+            ${drawCallout(198, 238, 16, 326, "Centromer", "start")}
+            ${drawCallout(209, 222, 384, 326, "Schwesterchromatiden", "end")}
+          `;
+        } else if (nearest === 3) {
+          // Anaphase: 1-Chromatid-Chromosom zeigt direkt auf das obere rechte blaue 1-Chromatid-Chromosom
+          labelsSvg = `
+            ${drawCallout(66, 185, 16, 26, "Spindelpol", "start")}
+            ${drawCallout(261, 134, 384, 26, "1-Chromatid-Chromosom", "end")}
+            ${drawCallout(85, 198, 16, 326, "Spindelfaser (verkürzt)", "start")}
+            ${drawCallout(261, 236, 384, 326, "Chromatid-Trennung", "end")}
+          `;
+        } else if (nearest === 4) {
+          // Telophase: Noch keine Einschnürung, Teilungsfurche gestrichelt angedeutet
+          labelsSvg = `
+            <line x1="${cx}" y1="${(cy - rySingle + 4).toFixed(1)}" x2="${cx}" y2="${(cy + rySingle - 4).toFixed(1)}"
+                  stroke="#1B7A58" stroke-width="2" stroke-dasharray="5 5"/>
+            ${drawCallout(200, 118, 200, 26, "künftige Teilungsfurche", "middle")}
+            ${drawCallout(112, 227, 16, 326, "Neue Zellkern-Hülle", "start")}
+            ${drawCallout(288, 208, 384, 326, "1-Chromatid-Chromosom", "end")}
+          `;
+        } else {
+          // Cytokinesis (Zellteilung)
+          labelsSvg = `
+            ${drawCallout(118, 101, 16, 26, "Tochterzelle 1", "start")}
+            ${drawCallout(282, 101, 384, 26, "Tochterzelle 2", "end")}
+            ${drawCallout(118, 227, 16, 326, "Zellkern", "start")}
+            ${drawCallout(292, 192, 384, 326, "DNA", "end")}
+          `;
+        }
+      }
+
+      svg.innerHTML = `
+        ${cellBodySvg}
+        ${nucleusSvg}
+        ${spindleSvg}
+        ${chromatinSvg}
+        ${daughterChromatinSvg}
+        ${chromosomesSvg}
+        ${centrosomesSvg}
+        ${labelsSvg}
+      `;
+    }
+
+    // --- UI SYNC ---
+    function updateUI(stepIndex) {
+      document.getElementById("phaseTitle").textContent = PHASES[stepIndex].name;
+      document.getElementById("phaseCounter").textContent = `${stepIndex + 1} / ${PHASES.length}`;
+
+      document.querySelectorAll(".step-pill").forEach((pill, idx) => {
+        pill.classList.toggle("active", idx === stepIndex);
+      });
+
+      document.getElementById("prevBtn").disabled = !isPlaying && stepIndex === 0;
+      document.getElementById("nextBtn").disabled = !isPlaying && stepIndex === PHASES.length - 1;
+    }
+
+    // --- ANIMATION LOOP ---
+    function animationLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = (timestamp - lastTimestamp) / 1000; // seconds
+      lastTimestamp = timestamp;
+
+      if (isPlaying) {
+        // Continuous playback: ~0.48 phases per second (~10.5s full cycle)
+        currentPos += dt * 0.48;
+        if (currentPos >= 5.35) {
+          // Brief pause at end before looping back to 0
+          currentPos = 0;
+        }
+        const clamped = Math.min(5, currentPos);
+        renderCell(clamped);
+        updateUI(Math.round(clamped));
+        requestAnimationFrame(animationLoop);
+      } else if (Math.abs(targetPos - currentPos) > 0.005) {
+        // Smooth transition between manual arrow steps
+        const diff = targetPos - currentPos;
+        const step = Math.sign(diff) * Math.min(Math.abs(diff), dt * 2.6);
+        currentPos += step;
+        renderCell(currentPos);
+        requestAnimationFrame(animationLoop);
+      } else {
+        currentPos = targetPos;
+        renderCell(currentPos);
+        lastTimestamp = null;
+      }
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      const playBtn = document.getElementById("playBtn");
+      playBtn.classList.remove("playing");
+      document.getElementById("playIcon").textContent = "▶";
+      document.getElementById("playText").textContent = "Play";
+      targetPos = Math.round(Math.min(5, currentPos));
+      updateUI(targetPos);
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      if (currentPos >= 4.95) currentPos = 0;
+      const playBtn = document.getElementById("playBtn");
+      playBtn.classList.add("playing");
+      document.getElementById("playIcon").textContent = "❚❚";
+      document.getElementById("playText").textContent = "Pause";
+      updateUI(Math.round(currentPos));
+      lastTimestamp = null;
+      requestAnimationFrame(animationLoop);
+    }
+
+    function goToStep(stepIdx) {
+      if (isPlaying) stopPlayback();
+      targetPos = Math.max(0, Math.min(PHASES.length - 1, stepIdx));
+      updateUI(targetPos);
+      lastTimestamp = null;
+      requestAnimationFrame(animationLoop);
+    }
+
+    // --- EVENT LISTENERS ---
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const cur = Math.round(Math.min(5, currentPos));
+      goToStep(cur - 1);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const cur = Math.round(Math.min(5, currentPos));
+      goToStep(cur + 1);
+    });
+
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (isPlaying) stopPlayback();
+      else startPlayback();
+    });
+
+    document.querySelectorAll(".step-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        goToStep(parseInt(pill.dataset.step, 10));
+      });
+    });
+
+    const toggleLabelsBtn = document.getElementById("toggleLabelsBtn");
+    toggleLabelsBtn.addEventListener("click", () => {
+      showLabels = !showLabels;
+      toggleLabelsBtn.classList.toggle("active", showLabels);
+      toggleLabelsBtn.setAttribute("aria-pressed", String(showLabels));
+      document.getElementById("eyeIcon").textContent = showLabels ? "◉" : "○";
+      renderCell(Math.min(5, currentPos));
+    });
+
+    // --- TAB SWITCHING & WISSENSTEST (5 COMPACT TASKS) ---
+    const tabExploreBtn = document.getElementById("tabExploreBtn");
+    const tabQuizBtn = document.getElementById("tabQuizBtn");
+    const panelExplore = document.getElementById("panelExplore");
+    const panelQuiz = document.getElementById("panelQuiz");
+
+    tabExploreBtn.addEventListener("click", () => {
+      stopContinuousConfetti();
+      tabExploreBtn.classList.add("active");
+      tabExploreBtn.setAttribute("aria-selected", "true");
+      tabQuizBtn.classList.remove("active");
+      tabQuizBtn.setAttribute("aria-selected", "false");
+      panelExplore.classList.add("active");
+      panelQuiz.classList.remove("active");
+      toggleLabelsBtn.style.visibility = "visible";
+    });
+
+    tabQuizBtn.addEventListener("click", () => {
+      if (isPlaying) stopPlayback();
+      tabQuizBtn.classList.add("active");
+      tabQuizBtn.setAttribute("aria-selected", "true");
+      tabExploreBtn.classList.remove("active");
+      tabExploreBtn.setAttribute("aria-selected", "false");
+      panelQuiz.classList.add("active");
+      panelExplore.classList.remove("active");
+      toggleLabelsBtn.style.visibility = "hidden";
+      renderQuizNav();
+      renderQuizTask();
+    });
+
+    // Shuffled phase cycle so tapping does NOT reveal the correct PMAT sequence in order
+    const PHASE_OPTIONS = ["", "Anaphase", "Prophase", "Telophase", "Metaphase"];
+    let quizState = {
+      step: 0,
+      done: [false, false, false, false, false],
+      // Task 0: Phase recognition from snapshot
+      t0Choice: null,
+      // Task 1: Order the 4 Mitosis phases by tapping slots
+      t1Slots: ["", "", "", ""],
+      // Task 2: Anaphase structure identification
+      t2Choice: null,
+      // Task 3: Metaphase arrangement
+      t3Choice: null,
+      // Task 4: Result of Mitosis & Zellteilung
+      t4Choice: null
+    };
+
+    function miniPhaseSVG(phaseType) {
+      // Compact schematic preview for quiz questions
+      if (phaseType === "metaphase") {
+        return `<svg width="150" height="105" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="70" rx="85" ry="56" fill="#ECFDF5" stroke="#1B7A58" stroke-width="2.5"/>
+          <line x1="100" y1="18" x2="100" y2="122" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="28" y1="70" x2="100" y2="42" stroke="#D97706" stroke-width="1.3"/>
+          <line x1="172" y1="70" x2="100" y2="42" stroke="#D97706" stroke-width="1.3"/>
+          <line x1="28" y1="70" x2="100" y2="98" stroke="#D97706" stroke-width="1.3"/>
+          <line x1="172" y1="70" x2="100" y2="98" stroke="#D97706" stroke-width="1.3"/>
+          <circle cx="28" cy="70" r="6" fill="#F59E0B"/>
+          <circle cx="172" cy="70" r="6" fill="#F59E0B"/>
+          ${drawTwoChromatid(100, 42, 0, 0.55, "#2563EB", "#1E3A8A")}
+          ${drawTwoChromatid(100, 70, 0, 0.55, "#DC2626", "#7F1D1D")}
+          ${drawTwoChromatid(100, 98, 0, 0.45, "#2563EB", "#1E3A8A")}
+        </svg>`;
+      }
+      if (phaseType === "anaphase") {
+        return `<svg width="150" height="105" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="70" rx="90" ry="54" fill="#ECFDF5" stroke="#1B7A58" stroke-width="2.5"/>
+          <line x1="26" y1="70" x2="64" y2="48" stroke="#D97706" stroke-width="1.3"/>
+          <line x1="26" y1="70" x2="64" y2="92" stroke="#D97706" stroke-width="1.3"/>
+          <line x1="174" y1="70" x2="136" y2="48" stroke="#D97706" stroke-width="1.3"/>
+          <line x1="174" y1="70" x2="136" y2="92" stroke="#D97706" stroke-width="1.3"/>
+          <circle cx="26" cy="70" r="6" fill="#F59E0B"/>
+          <circle cx="174" cy="70" r="6" fill="#F59E0B"/>
+          ${drawSingleChromatid(64, 48, -1, 0.55, "#2563EB", "#1E3A8A")}
+          ${drawSingleChromatid(64, 92, -1, 0.55, "#DC2626", "#7F1D1D")}
+          ${drawSingleChromatid(136, 48, 1, 0.55, "#2563EB", "#1E3A8A")}
+          ${drawSingleChromatid(136, 92, 1, 0.55, "#DC2626", "#7F1D1D")}
+        </svg>`;
+      }
+      return "";
+    }
+
+    function renderQuizNav() {
+      const row = document.getElementById("quizNavRow");
+      row.innerHTML = [0, 1, 2, 3, 4].map(i => {
+        let cls = "quiz-pill";
+        if (i === quizState.step) cls += " current";
+        else if (quizState.done[i]) cls += " done";
+        return `<button type="button" class="${cls}" onclick="setQuizStep(${i})">${quizState.done[i] ? "✓ " + (i + 1) : "Aufg. " + (i + 1)}</button>`;
+      }).join("");
+    }
+
+    function setQuizStep(i) {
+      stopContinuousConfetti();
+      quizState.step = i;
+      renderQuizNav();
+      renderQuizTask();
+    }
+
+    function renderQuizTask() {
+      const card = document.getElementById("quizCard");
+      const s = quizState.step;
+
+      if (s === 0) {
+        const opts = ["Prophase", "Metaphase", "Anaphase", "Telophase"];
+        card.innerHTML = `
+          <p class="quiz-q">1 / 5 · Welche Phase der Mitose ist hier dargestellt?</p>
+          <div style="text-align:center;margin:8px 0;">${miniPhaseSVG("metaphase")}</div>
+          <div class="quiz-options">
+            ${opts.map((o, idx) => `
+              <button type="button" class="quiz-opt-btn ${quizState.t0Choice === idx ? 'selected' : ''}" onclick="quizState.t0Choice=${idx};renderQuizTask()">
+                <span class="quiz-bullet">${String.fromCharCode(65 + idx)}</span><span>${o}</span>
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="quiz-submit-btn" onclick="checkQuiz0()">Überprüfen</button>
+          <div class="quiz-feedback" id="qFeedback"></div>
+        `;
+      } else if (s === 1) {
+        card.innerHTML = `
+          <p class="quiz-q">2 / 5 · Bringe die vier Phasen der Mitose durch mehrmaliges Antippen in die richtige Reihenfolge.</p>
+          <div class="order-slots">
+            ${[0, 1, 2, 3].map(idx => `
+              <button type="button" class="order-slot-btn ${quizState.t1Slots[idx] ? 'filled' : ''}" onclick="cycleOrderSlot(${idx})">
+                <span>${idx + 1}. Phase</span>
+                <span>${quizState.t1Slots[idx] || "Antippen ▼"}</span>
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="quiz-submit-btn" onclick="checkQuiz1()">Überprüfen</button>
+          <div class="quiz-feedback" id="qFeedback"></div>
+        `;
+      } else if (s === 2) {
+        const opts = [
+          "2-Chromatid-Chromosomen",
+          "1-Chromatid-Chromosomen",
+          "Zellkern-Hüllen",
+          "Äquatorialplatten"
+        ];
+        card.innerHTML = `
+          <p class="quiz-q">3 / 5 · Welche Strukturen werden in der Anaphase zu den Spindelpolen gezogen?</p>
+          <div style="text-align:center;margin:8px 0;">${miniPhaseSVG("anaphase")}</div>
+          <div class="quiz-options">
+            ${opts.map((o, idx) => `
+              <button type="button" class="quiz-opt-btn ${quizState.t2Choice === idx ? 'selected' : ''}" onclick="quizState.t2Choice=${idx};renderQuizTask()">
+                <span class="quiz-bullet">${String.fromCharCode(65 + idx)}</span><span>${o}</span>
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="quiz-submit-btn" onclick="checkQuiz2()">Überprüfen</button>
+          <div class="quiz-feedback" id="qFeedback"></div>
+        `;
+      } else if (s === 3) {
+        const opts = [
+          "Sie sind von einer intakten Zellkern-Hülle umschlossen.",
+          "Die Spindelfasern setzen am Centromer jedes 2-Chromatid-Chromosoms an.",
+          "Die Teilungsfurche schnürt die Zelle bereits durch.",
+          "Die DNA liegt noch unverdichtet als lockere Fäden vor."
+        ];
+        card.innerHTML = `
+          <p class="quiz-q">4 / 5 · Was kennzeichnet die Metaphase der Mitose?</p>
+          <div class="quiz-options">
+            ${opts.map((o, idx) => `
+              <button type="button" class="quiz-opt-btn ${quizState.t3Choice === idx ? 'selected' : ''}" onclick="quizState.t3Choice=${idx};renderQuizTask()">
+                <span class="quiz-bullet">${String.fromCharCode(65 + idx)}</span><span>${o}</span>
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="quiz-submit-btn" onclick="checkQuiz3()">Überprüfen</button>
+          <div class="quiz-feedback" id="qFeedback"></div>
+        `;
+      } else if (s === 4) {
+        const opts = [
+          "Vier genetisch unterschiedliche Keimzellen",
+          "Zwei genetisch identische Tochterzellen mit vollständigem Chromosomensatz",
+          "Zwei Tochterzellen mit halbiertem Chromosomensatz",
+          "Eine große Zelle mit doppeltem Zellkern"
+        ];
+        card.innerHTML = `
+          <p class="quiz-q">5 / 5 · Was ist das Ergebnis einer vollständigen Mitose mit anschließender Zellteilung?</p>
+          <div class="quiz-options">
+            ${opts.map((o, idx) => `
+              <button type="button" class="quiz-opt-btn ${quizState.t4Choice === idx ? 'selected' : ''}" onclick="quizState.t4Choice=${idx};renderQuizTask()">
+                <span class="quiz-bullet">${String.fromCharCode(65 + idx)}</span><span>${o}</span>
+              </button>
+            `).join("")}
+          </div>
+          <button type="button" class="quiz-submit-btn" onclick="checkQuiz4()">Überprüfen</button>
+          <div class="quiz-feedback" id="qFeedback"></div>
+        `;
+      }
+    }
+
+    // --- CONFETTI SYSTEM ---
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+    let continuousConfetti = false;
+    const CONFETTI_COLORS = ["#1B7A58", "#2563EB", "#DC2626", "#F59E0B", "#10B981", "#7E22CE"];
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function spawnConfettiBurst(count) {
+      resizeConfettiCanvas();
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * (confettiCanvas.height * 0.35),
+          w: 7 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.2 + Math.random() * 3.4,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]
+        });
+      }
+      if (!confettiAnimId) {
+        confettiAnimId = requestAnimationFrame(updateConfetti);
+      }
+    }
+
+    function startContinuousConfetti() {
+      continuousConfetti = true;
+      spawnConfettiBurst(90);
+    }
+
+    function stopContinuousConfetti() {
+      continuousConfetti = false;
+    }
+
+    function updateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      if (continuousConfetti && confettiParticles.length < 110) {
+        spawnConfettiBurst(6);
+      }
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+
+        if (p.y > confettiCanvas.height + 20) {
+          confettiParticles.splice(i, 1);
+        }
+      }
+      if (confettiParticles.length > 0 || continuousConfetti) {
+        confettiAnimId = requestAnimationFrame(updateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    function showQuizFeedback(ok, text, nextIdx) {
+      const fb = document.getElementById("qFeedback");
+      fb.className = `quiz-feedback show ${ok ? "ok" : "err"}`;
+      const allMastered = ok && quizState.done.every(Boolean);
+
+      if (allMastered) {
+        startContinuousConfetti();
+      } else if (ok) {
+        spawnConfettiBurst(55);
+      }
+
+      const masteryHtml = allMastered
+        ? `<div class="mastery-banner">🎉 Herzlichen Glückwunsch, du hast die Mitose gemeistert! 🎉</div>`
+        : "";
+
+      const btn = ok && nextIdx !== null
+        ? `<button type="button" class="quiz-next-btn" onclick="setQuizStep(${nextIdx})">Weiter zu Aufgabe ${nextIdx + 1} →</button>`
+        : (ok ? `<button type="button" class="quiz-next-btn" onclick="setQuizStep(0)">Zurück zu Aufgabe 1</button>` : "");
+
+      fb.innerHTML = `<strong>${ok ? "Richtig!" : "Noch nicht ganz:"}</strong> ${text}${masteryHtml}${btn}`;
+    }
+
+    function checkQuiz0() {
+      if (quizState.t0Choice === null) return showQuizFeedback(false, "Bitte wähle eine Phase aus.", null);
+      if (quizState.t0Choice === 1) {
+        quizState.done[0] = true; renderQuizNav();
+        showQuizFeedback(true, "Alle 2-Chromatid-Chromosomen sind in der Äquatorialebene angeordnet (Metaphase).", 1);
+      } else {
+        showQuizFeedback(false, "Achte auf die Anordnung der 2-Chromatid-Chromosomen genau in der Zellmitte.", null);
+      }
+    }
+
+    function cycleOrderSlot(idx) {
+      const cur = quizState.t1Slots[idx];
+      quizState.t1Slots[idx] = PHASE_OPTIONS[(PHASE_OPTIONS.indexOf(cur) + 1) % PHASE_OPTIONS.length];
+      renderQuizTask();
+    }
+
+    function checkQuiz1() {
+      const expected = ["Prophase", "Metaphase", "Anaphase", "Telophase"];
+      if (expected.every((v, i) => quizState.t1Slots[i] === v)) {
+        quizState.done[1] = true; renderQuizNav();
+        showQuizFeedback(true, "Prophase → Metaphase → Anaphase → Telophase (PMAT).", 2);
+      } else {
+        showQuizFeedback(false, "Nutze die Merkhilfe PMAT (Pro-, Meta-, Ana-, Telophase).", null);
+      }
+    }
+
+    function checkQuiz2() {
+      if (quizState.t2Choice === null) return showQuizFeedback(false, "Bitte wähle eine Antwort aus.", null);
+      if (quizState.t2Choice === 1) {
+        quizState.done[2] = true; renderQuizNav();
+        showQuizFeedback(true, "Durch die Trennung am Centromer wandern einzelne 1-Chromatid-Chromosomen zu den Polen.", 3);
+      } else {
+        showQuizFeedback(false, "In der Anaphase werden die Schwesterchromatiden getrennt – es entstehen 1-Chromatid-Chromosomen.", null);
+      }
+    }
+
+    function checkQuiz3() {
+      if (quizState.t3Choice === null) return showQuizFeedback(false, "Bitte wähle eine Antwort aus.", null);
+      if (quizState.t3Choice === 1) {
+        quizState.done[3] = true; renderQuizNav();
+        showQuizFeedback(true, "In der Metaphase verbinden sich die Spindelfasern beider Pole mit dem Centromer.", 4);
+      } else {
+        showQuizFeedback(false, "In der Metaphase ist die Kernhülle bereits aufgelöst und die Chromosomen liegen in der Zellmitte.", null);
+      }
+    }
+
+    function checkQuiz4() {
+      if (quizState.t4Choice === null) return showQuizFeedback(false, "Bitte wähle eine Antwort aus.", null);
+      if (quizState.t4Choice === 1) {
+        quizState.done[4] = true; renderQuizNav();
+        showQuizFeedback(true, "Aus einer Mutterzelle entstehen zwei erbgleiche Tochterzellen.", null);
+      } else {
+        showQuizFeedback(false, "Die Mitose dient dem Wachstum und der Erneuerung von Körperzellen (erbgleiche Teilung).", null);
+      }
+    }
+
+    // Initial render
+    updateUI(0);
+    renderCell(0);
+  </script>
+</body>
+</html>
