@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Biologie Kl. 10 – Proteinbiosynthese im Überblick</title>
+  <style>
+    :root {
+      --primary: #1B7A58;
+      --primary-dark: #13583F;
+      --accent: #E8F5E9;
+      --bg: #F4F6F8;
+      --card-bg: #FFFFFF;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #CBD5E1;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.45;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 24px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-info span {
+      display: block;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .header-info h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .help-trigger {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    main {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Toolbar über der Grafik */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .phase-badge {
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #B7E4C7;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .tool-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* SVG Bühne mit Smartphone-Zoom & sanfter Kamerafahrt */
+    .svg-viewport {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      overflow-y: hidden;
+      background: #FFFFFF;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .svg-stage {
+      width: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* Im Zoom-Modus wird die Grafik auf 175% vergrößert -> große Schrift & wischbar */
+    .svg-viewport.zoomed .svg-stage {
+      width: 175%;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Beschriftungen: Im AUS-Zustand leere Linien-Kästen wie auf dem AB, im AN-Zustand ausgefüllte Begriffe */
+    .label-text {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .label-blank {
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .svg-stage.show-labels .label-text {
+      opacity: 1;
+    }
+
+    .svg-stage.show-labels .label-blank {
+      opacity: 0;
+    }
+
+    .zoom-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .zoom-hint.visible {
+      display: block;
+    }
+
+    /* Schritt-Punkte */
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 8px 0;
+    }
+
+    .step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-dot.active {
+      background: var(--primary);
+      transform: scale(1.25);
+    }
+
+    /* Kompakte Info-Box */
+    .step-info-box {
+      background: var(--bg);
+      border-radius: 6px;
+      padding: 12px;
+      border-left: 4px solid var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .step-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .step-desc {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Steuerung (Zurück / Play / Weiter) */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      min-height: 48px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.play-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .ctrl-btn.play-btn.playing {
+      background: #D97706;
+      border-color: #D97706;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-box dt {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .modal-box dd {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header>
+    <div class="header-info">
+      <span>Biologie · Jahrgang 10 · Genetik</span>
+      <h1>Proteinbiosynthese im Überblick</h1>
+    </div>
+    <button type="button" class="help-trigger" id="btn-help" aria-label="Hilfe & Fachbegriffe">?</button>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="stage-header">
+        <span class="phase-badge" id="step-counter">Schritt 1 / 5</span>
+        <div class="toolbar-actions">
+          <button type="button" class="tool-btn" id="btn-toggle-zoom" aria-label="Zoom umschalten">
+            <span>🔍</span>
+            <span id="zoom-btn-text">Zoom</span>
+          </button>
+          <button type="button" class="tool-btn" id="btn-toggle-labels">
+            <span>🏷️</span>
+            <span id="label-btn-text">Begriffe: AUS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Übersichtsabbildung exakt angelehnt an Modul 1 Arbeitsblatt (Melanozyt) -->
+      <div class="svg-viewport" id="svg-viewport">
+        <div class="svg-stage" id="svg-stage">
+          <svg id="pbs-svg" viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-label="Proteinbiosynthese in einer Körperzelle">
+            <defs>
+              <marker id="arr-brown" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A4E15"/>
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+              </marker>
+              <marker id="arr-grey" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7E22CE"/>
+              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+              </marker>
+            </defs>
+
+            <!-- 1. KÖRPERZELLE (Grüner Doppelrand wie auf dem AB) -->
+            <rect x="6" y="6" width="668" height="398" rx="54" fill="#F1F7F2" stroke="#1E7B34" stroke-width="3.5"/>
+            <rect x="12" y="12" width="656" height="386" rx="49" fill="none" stroke="#65A375" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+            <!-- Zellplasma-Überschrift (vergrößert für Smartphone-Lesbarkeit) -->
+            <text x="340" y="34" font-size="14.5" font-weight="700" fill="#1E5631" text-anchor="middle">
+              KÖRPERZELLE (Melanozyt) – Zellplasma (Cytoplasma)
+            </text>
+
+            <!-- 2. ZELLKERN (Linker runder Raum mit orangener Doppelmembran & Kernpore) -->
+            <circle cx="152" cy="212" r="134" fill="#FEF6E6"/>
+            <!-- Äußere Kernmembran mit Öffnung rechts bei der Kernpore -->
+            <path d="M 281 178 A 134 134 0 1 0 281 246" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Innere Kernmembran mit Öffnung -->
+            <path d="M 275 180 A 128 128 0 1 0 275 244" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Kernporen-Endkappen -->
+            <line x1="275" y1="180" x2="281" y2="178" stroke="#B45309" stroke-width="3.5"/>
+            <line x1="275" y1="244" x2="281" y2="246" stroke="#B45309" stroke-width="3.5"/>
+
+            <!-- 3. DYNAMISCHE MOLEKÜL-SZENE (wird per JS je nach Schritt gerendert) -->
+            <g id="dynamic-scene"></g>
+
+            <!-- 4. BESCHRIFTUNGSKÄSTEN EXAKT WIE AUF DEM ARBEITSBLATT (Deutlich größere Schrift & Kästen für Smartphone!) -->
+            
+            <!-- Kasten: Zellkern -->
+            <g>
+              <rect x="74" y="64" width="156" height="34" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+              <line class="label-blank" x1="106" y1="84" x2="198" y2="84" stroke="#B45309" stroke-width="1.6"/>
+              <text class="label-text" x="152" y="87" font-size="17" font-weight="700" fill="#B45309" text-anchor="middle">Zellkern</text>
+            </g>
+
+            <!-- Kasten: DNA -->
+            <g>
+              <rect x="58" y="160" width="144" height="34" rx="7" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+              <line class="label-blank" x1="90" y1="180" x2="170" y2="180" stroke="#1D4ED8" stroke-width="1.6"/>
+              <text class="label-text" x="130" y="183" font-size="17" font-weight="700" fill="#1D4ED8" text-anchor="middle">DNA</text>
+            </g>
+
+            <!-- Kasten: 1. Schritt: Transkription -->
+            <g id="box-transkription">
+              <text x="122" y="213" font-size="13.5" font-weight="700" fill="#9A4E15">1. Schritt:</text>
+              <rect x="120" y="218" width="152" height="34" rx="7" fill="#FFFFFF" stroke="#9A4E15" stroke-width="1.8"/>
+              <line class="label-blank" x1="146" y1="238" x2="246" y2="238" stroke="#9A4E15" stroke-width="1.6"/>
+              <text class="label-text" x="196" y="241" font-size="16.5" font-weight="700" fill="#9A4E15" text-anchor="middle">Transkription</text>
+            </g>
+
+            <!-- Kasten: mRNA -->
+            <g id="box-mrna">
+              <rect x="68" y="302" width="154" height="34" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+              <line class="label-blank" x1="104" y1="322" x2="186" y2="322" stroke="#DC2626" stroke-width="1.6"/>
+              <text class="label-text" x="145" y="325" font-size="17" font-weight="700" fill="#DC2626" text-anchor="middle">mRNA</text>
+            </g>
+
+            <!-- Kernpore Hinweis -->
+            <text x="316" y="176" font-size="13.5" font-weight="700" fill="#9A4E15" text-anchor="middle">Kernpore</text>
+
+            <!-- Kasten: Ribosom -->
+            <g id="box-ribosom">
+              <rect x="322" y="110" width="156" height="34" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+              <line class="label-blank" x1="358" y1="130" x2="442" y2="130" stroke="#0284C7" stroke-width="1.6"/>
+              <text class="label-text" x="400" y="133" font-size="17" font-weight="700" fill="#0369A1" text-anchor="middle">Ribosom</text>
+              <line x1="400" y1="144" x2="400" y2="158" stroke="#0284C7" stroke-width="2" marker-end="url(#arr-blue)"/>
+            </g>
+
+            <!-- Kasten: Aminosäuren -->
+            <g id="box-aminosaeuren">
+              <rect x="494" y="140" width="166" height="34" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+              <line class="label-blank" x1="528" y1="160" x2="626" y2="160" stroke="#475569" stroke-width="1.6"/>
+              <text class="label-text" x="577" y="163" font-size="16.5" font-weight="700" fill="#334155" text-anchor="middle">Aminosäuren</text>
+            </g>
+
+            <!-- Kasten: 2. Schritt: Translation -->
+            <g id="box-translation">
+              <text x="324" y="322" font-size="13.5" font-weight="700" fill="#0369A1" text-anchor="middle">2. Schritt:</text>
+              <rect x="254" y="328" width="144" height="34" rx="7" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+              <line class="label-blank" x1="282" y1="348" x2="370" y2="348" stroke="#0284C7" stroke-width="1.6"/>
+              <text class="label-text" x="326" y="351" font-size="16.5" font-weight="700" fill="#0369A1" text-anchor="middle">Translation</text>
+            </g>
+
+            <!-- Kasten: Protein -->
+            <g id="box-protein">
+              <rect x="506" y="328" width="148" height="34" rx="7" fill="#FFFFFF" stroke="#7E22CE" stroke-width="2"/>
+              <line class="label-blank" x1="540" y1="348" x2="620" y2="348" stroke="#7E22CE" stroke-width="1.6"/>
+              <text class="label-text" x="580" y="351" font-size="17" font-weight="700" fill="#6B21A8" text-anchor="middle">Protein</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="zoom-hint" id="zoom-hint">
+        ↔ Wische nach links/rechts in der Grafik · Automatischer Fokus folgt den Schritten
+      </div>
+
+      <!-- Schritt-Punkte -->
+      <div class="step-dots" id="step-dots">
+        <span class="step-dot active" data-step="0"></span>
+        <span class="step-dot" data-step="1"></span>
+        <span class="step-dot" data-step="2"></span>
+        <span class="step-dot" data-step="3"></span>
+        <span class="step-dot" data-step="4"></span>
+      </div>
+
+      <!-- Kompakte Schritt-Erklärung (exakt passend zum Infotext des AB) -->
+      <div class="step-info-box">
+        <div class="step-title" id="step-title">Ausgangslage: Bauplan im Zellkern</div>
+        <div class="step-desc" id="step-desc">Im Zellkern liegt die DNA (Doppelstrang) als geschütztes Archiv mit dem Bauplan (Gen) für das Melanin-Enzym.</div>
+      </div>
+
+      <!-- Steuerung: Zurück / Play / Weiter -->
+      <div class="controls-bar">
+        <button type="button" class="ctrl-btn" id="btn-prev" aria-label="Vorheriger Schritt">◀ Zurück</button>
+        <button type="button" class="ctrl-btn play-btn" id="btn-play">▶ Abspielen</button>
+        <button type="button" class="ctrl-btn" id="btn-next" aria-label="Nächster Schritt">Weiter ▶</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- HILFE / GLOSSAR MODAL (Begriffe aus dem AB) -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <h3>Orientierung & Fachbegriffe</h3>
+    <dl style="margin-bottom: 14px;">
+      <dt>Tipp für das Smartphone</dt>
+      <dd>Tippe oben auf <strong>„🔍 Zoom“</strong> (oder doppelt auf die Grafik), um alle Begriffe stark vergrößert zu sehen. Die Ansicht schwenkt automatisch vom Zellkern zum Ribosom mit.</dd>
+      <dt>1. Schritt: Transkription (Umschreiben)</dt>
+      <dd>Im Zellkern wird vom Gen-Abschnitt der DNA eine bewegliche Einzelstrang-Arbeitskopie erstellt: die <strong>mRNA</strong>.</dd>
+      <dt>2. Schritt: Translation (Übersetzen)</dt>
+      <dd>Im Zellplasma liest das <strong>Ribosom</strong> die mRNA ab und verknüpft freie <strong>Aminosäuren</strong> zu einer Kette.</dd>
+      <dt>Faltung zum Protein (Melanin-Enzym)</dt>
+      <dd>Die Aminosäurekette faltet sich in eine feste 3D-Form. Als fertiges Enzym bildet es in der Hautzelle den Farbstoff <strong>Melanin</strong>.</dd>
+    </dl>
+    <button type="button" class="btn-primary" id="btn-close-modal">Verstanden</button>
+  </div>
+</div>
+
+<script>
+  const STEPS = [
+    {
+      title: "1. Ausgangslage: Bauplan (DNA) im Zellkern",
+      desc: "Im Zellkern liegt die DNA als Doppelstrang. Sie enthält das Gen (Bauplan) für ein Enzym, das Melanin herstellt."
+    },
+    {
+      title: "2. 1. Schritt: Transkription (Umschreiben)",
+      desc: "Da die DNA den Zellkern nicht verlassen darf, wird eine Arbeitskopie (einzelsträngige mRNA) angefertigt."
+    },
+    {
+      title: "3. Transport: mRNA wandert durch Kernpore",
+      desc: "Die fertige mRNA verlässt den Zellkern durch eine Kernpore und gelangt ins Zellplasma zum Ribosom."
+    },
+    {
+      title: "4. 2. Schritt: Translation (Übersetzen am Ribosom)",
+      desc: "Das Ribosom liest die mRNA ab und verknüpft passende freie Aminosäuren zu einer wachsenden Kette."
+    },
+    {
+      title: "5. Faltung zum fertigen Protein (Melanin-Enzym)",
+      desc: "Die Aminosäurekette faltet sich in ihre 3D-Form: Ein funktionsfähiges Protein (Enzym) entsteht und bildet Melanin."
+    }
+  ];
+
+  let currentStep = 0;
+  let showLabels = false;
+  let isZoomed = false;
+  let isPlaying = false;
+  let animFrameId = null;
+  let animProgress = 0;
+
+  // --- AUTOMATISCHE KAMERAFÜHRUNG IM ZOOM-MODUS ---
+  function panViewportForProgress(t) {
+    if (!isZoomed) return;
+    const viewport = document.getElementById("svg-viewport");
+    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+    if (maxScroll <= 0) return;
+
+    // t=0..1 -> links (Zellkern), t=2 -> Mitte (Kernpore/Ribosom), t=3..4 -> rechts (Ribosom/Protein)
+    let ratio = 0;
+    if (t <= 1.2) {
+      ratio = 0;
+    } else if (t >= 3.2) {
+      ratio = 1;
+    } else {
+      ratio = (t - 1.2) / 2.0;
+    }
+
+    if (isPlaying) {
+      viewport.scrollLeft = maxScroll * ratio;
+    } else {
+      viewport.scrollTo({ left: maxScroll * ratio, behavior: "smooth" });
+    }
+  }
+
+  // --- DYNAMISCHE SVG-SZENE IM STIL DES ARBEITSBLATTS (t = 0.0 bis 4.0) ---
+  function renderSceneAt(t) {
+    const scene = document.getElementById("dynamic-scene");
+    let svg = "";
+
+    // 1. BLAUE DNA-DOPPELHELIX IM ZELLKERN
+    const openFactor = (t > 0.4 && t < 1.7) ? Math.sin(((t - 0.4) / 1.3) * Math.PI) : 0;
+    let s1 = "M 74 132 ";
+    let s2 = "M 74 132 ";
+    let baseBars = "";
+
+    for (let x = 74; x <= 186; x += 4) {
+      const wave = Math.sin((x - 74) * 0.145) * (11 + openFactor * 3);
+      const yA = 132 - wave;
+      const yB = 132 + wave;
+      s1 += `L ${x} ${yA.toFixed(1)} `;
+      s2 += `L ${x} ${yB.toFixed(1)} `;
+      if (x % 8 === 0) {
+        baseBars += `<line x1="${x}" y1="${yA.toFixed(1)}" x2="${x}" y2="${yB.toFixed(1)}" stroke="#60A5FA" stroke-width="1.8"/>`;
+      }
+    }
+    svg += baseBars;
+    svg += `<path d="${s1}" fill="none" stroke="#1D4ED8" stroke-width="3.2" stroke-linecap="round"/>`;
+    svg += `<path d="${s2}" fill="none" stroke="#3B82F6" stroke-width="3.2" stroke-linecap="round"/>`;
+
+    // 2. PFEIL "1. SCHRITT: TRANSKRIPTION"
+    if (t >= 0.5) {
+      const op = Math.min(1, (t - 0.5) * 2.5);
+      svg += `<line x1="110" y1="200" x2="110" y2="258" stroke="#9A4E15" stroke-width="3.2" marker-end="url(#arr-brown)" opacity="${op.toFixed(2)}"/>`;
+    }
+
+    // 3. ROTE mRNA-WELLE IM ZELLKERN
+    if (t >= 0.8) {
+      const drawRatio = Math.min(1, (t - 0.8) / 0.7);
+      const maxX = 74 + drawRatio * 140;
+      let mrnaPath = "M 74 278 ";
+      let ticks = "";
+      for (let x = 74; x <= maxX; x += 4) {
+        const y = 278 + Math.sin((x - 74) * 0.19) * 4.5;
+        mrnaPath += `L ${x} ${y.toFixed(1)} `;
+        if ((x - 74) % 16 === 8) {
+          ticks += `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x}" y2="${(y - 7.5).toFixed(1)}" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>`;
+        }
+      }
+      svg += ticks;
+      svg += `<path d="${mrnaPath}" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>`;
+    }
+
+    // 4. ROTER TRANSPORT-PFEIL DURCH DIE KERNPORE ZUM RIBOSOM
+    if (t >= 1.6) {
+      const p = Math.min(1, (t - 1.6) / 0.8);
+      svg += `
+        <path d="M 222 272 Q 272 212 338 206" fill="none" stroke="#DC2626" stroke-width="3.2" 
+              stroke-dasharray="145" stroke-dashoffset="${(145 * (1 - p)).toFixed(1)}" marker-end="url(#arr-red)"/>
+      `;
+      if (p > 0.35) {
+        svg += `
+          <text x="312" y="278" font-size="12.5" font-weight="700" fill="#9A4E15" text-anchor="middle" opacity="${Math.min(1, (p - 0.35) * 2).toFixed(2)}">
+            Arbeitskopie wandert
+            <tspan x="312" dy="15">durch Kernpore</tspan>
+          </text>
+        `;
+      }
+    }
+
+    // 5. FREIE AMINOSÄURE-KUGELN OBEN RECHTS IM ZELLPLASMA
+    const freeAAs = [
+      { cx: 522, cy: 96, fill: "#F59E0B" },
+      { cx: 560, cy: 84, fill: "#10B981" },
+      { cx: 594, cy: 102, fill: "#8B5CF6" },
+      { cx: 544, cy: 122, fill: "#EC4899" },
+      { cx: 584, cy: 128, fill: "#F97316" }
+    ];
+    freeAAs.forEach((aa, idx) => {
+      let shiftX = 0, shiftY = 0;
+      if (t >= 2.5 && t <= 3.5 && idx === 0) {
+        const sub = (t - 2.5);
+        shiftX = -sub * 55;
+        shiftY = sub * 45;
+      }
+      svg += `<circle cx="${(aa.cx + shiftX).toFixed(1)}" cy="${(aa.cy + shiftY).toFixed(1)}" r="9.5" fill="${aa.fill}" stroke="#1E293B" stroke-width="1.6"/>`;
+    });
+
+    // Gestrichelter Pfeil von den Aminosäuren zum Ribosom
+    if (t >= 2.4) {
+      const op = Math.min(1, (t - 2.4) * 2.5);
+      svg += `<line x1="514" y1="130" x2="452" y2="174" stroke="#475569" stroke-width="2.8" stroke-dasharray="6 4" marker-end="url(#arr-grey)" opacity="${op.toFixed(2)}"/>`;
+    }
+
+    // 6. BLAUES ZWEITEILIGES RIBOSOM & EINGEFÄDELTE mRNA
+    const riboAlpha = t >= 2.1 ? 1 : 0.45;
+    svg += `<g opacity="${riboAlpha}">`;
+    if (t >= 2.2) {
+      svg += `<path d="M 338 205 Q 345 201 352 205" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>`;
+      svg += `<path d="M 448 205 Q 456 209 464 204" fill="none" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>`;
+    }
+    svg += `<ellipse cx="400" cy="186" rx="50" ry="22" fill="#38BDF8" stroke="#0284C7" stroke-width="2.4"/>`;
+    svg += `<ellipse cx="400" cy="218" rx="40" ry="16" fill="#0284C7" stroke="#0369A1" stroke-width="2.4"/>`;
+    svg += `</g>`;
+
+    // 7. WACHSENDE AMINOSÄUREKETTE UNTER DEM RIBOSOM
+    if (t >= 2.6) {
+      const chainProgress = Math.min(1, (t - 2.6) / 0.8);
+      const chainNodes = [
+        { cx: 416, cy: 242, fill: "#F59E0B" },
+        { cx: 428, cy: 258, fill: "#10B981" },
+        { cx: 419, cy: 276, fill: "#8B5CF6" },
+        { cx: 431, cy: 293, fill: "#EC4899" },
+        { cx: 420, cy: 310, fill: "#F97316" },
+        { cx: 432, cy: 327, fill: "#06B6D4" }
+      ];
+      const visibleCount = Math.max(2, Math.round(chainProgress * chainNodes.length));
+
+      for (let i = 0; i < visibleCount; i++) {
+        const node = chainNodes[i];
+        if (i > 0) {
+          const prev = chainNodes[i - 1];
+          svg += `<line x1="${prev.cx}" y1="${prev.cy}" x2="${node.cx}" y2="${node.cy}" stroke="#1E293B" stroke-width="2.2"/>`;
+        }
+        svg += `<circle cx="${node.cx}" cy="${node.cy}" r="9" fill="${node.fill}" stroke="#1E293B" stroke-width="1.6"/>`;
+      }
+
+      if (visibleCount >= 4) {
+        svg += `<text x="426" y="352" font-size="13" font-weight="700" fill="#1E5631" text-anchor="middle">Aminosäurekette</text>`;
+      }
+    }
+
+    // 8. FALTUNG & FERTIGES PROTEIN / ENZYM UNTEN RECHTS
+    if (t >= 3.4) {
+      const pFold = Math.min(1, (t - 3.4) / 0.6);
+      svg += `
+        <line x1="446" y1="280" x2="514" y2="280" stroke="#7E22CE" stroke-width="3.2" 
+              stroke-dasharray="75" stroke-dashoffset="${(75 * (1 - pFold)).toFixed(1)}" marker-end="url(#arr-purple)"/>
+        <text x="480" y="271" font-size="13.5" font-weight="700" fill="#6B21A8" text-anchor="middle" opacity="${pFold.toFixed(2)}">Faltung</text>
+      `;
+
+      if (pFold > 0.25) {
+        const boxOp = Math.min(1, (pFold - 0.25) * 1.4);
+        svg += `
+          <g opacity="${boxOp.toFixed(2)}">
+            <text x="580" y="236" font-size="12.5" font-weight="700" fill="#6B21A8" text-anchor="middle">Enzym → bildet Melanin!</text>
+            <rect x="524" y="244" width="112" height="70" rx="22" fill="#EDE9FE" stroke="#7E22CE" stroke-width="3"/>
+            <path d="M 542 279 C 555 254, 574 254, 586 279 C 598 304, 612 294, 618 279 C 612 260, 596 256, 582 279 C 568 302, 550 302, 542 279 Z" 
+                  fill="none" stroke="#6B21A8" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+        `;
+      }
+    }
+
+    scene.innerHTML = svg;
+  }
+
+  // --- UI AKTUALISIEREN ---
+  function updateStepUI() {
+    const step = STEPS[currentStep];
+    document.getElementById("step-counter").textContent = `Schritt ${currentStep + 1} / ${STEPS.length}`;
+    document.getElementById("step-title").textContent = step.title;
+    document.getElementById("step-desc").textContent = step.desc;
+
+    document.querySelectorAll(".step-dot").forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === currentStep);
+    });
+
+    document.getElementById("btn-prev").disabled = (currentStep === 0 && !isPlaying);
+    document.getElementById("btn-next").disabled = (currentStep === STEPS.length - 1 && !isPlaying);
+
+    if (!isPlaying) {
+      renderSceneAt(currentStep);
+      panViewportForProgress(currentStep);
+    }
+  }
+
+  // --- PLAY-ANIMATION (FLÜSSIGER ABLAUF) ---
+  function stopPlayback() {
+    isPlaying = false;
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+    const playBtn = document.getElementById("btn-play");
+    playBtn.classList.remove("playing");
+    playBtn.textContent = "▶ Abspielen";
+    currentStep = Math.round(animProgress);
+    updateStepUI();
+  }
+
+  function startPlayback() {
+    if (currentStep >= STEPS.length - 1) {
+      currentStep = 0;
+      animProgress = 0;
+    } else {
+      animProgress = currentStep;
+    }
+
+    isPlaying = true;
+    const playBtn = document.getElementById("btn-play");
+    playBtn.classList.add("playing");
+    playBtn.textContent = "⏸ Pause";
+
+    let lastTime = performance.now();
+    const speed = 0.55;
+
+    function tick(now) {
+      if (!isPlaying) return;
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      animProgress += dt * speed;
+      if (animProgress >= STEPS.length - 1) {
+        animProgress = STEPS.length - 1;
+        currentStep = STEPS.length - 1;
+        renderSceneAt(animProgress);
+        panViewportForProgress(animProgress);
+        stopPlayback();
+        return;
+      }
+
+      const newStep = Math.floor(animProgress + 0.35);
+      if (newStep !== currentStep && newStep < STEPS.length) {
+        currentStep = newStep;
+        document.getElementById("step-counter").textContent = `Schritt ${currentStep + 1} / ${STEPS.length}`;
+        document.getElementById("step-title").textContent = STEPS[currentStep].title;
+        document.getElementById("step-desc").textContent = STEPS[currentStep].desc;
+        document.querySelectorAll(".step-dot").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentStep);
+        });
+      }
+
+      renderSceneAt(animProgress);
+      panViewportForProgress(animProgress);
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    animFrameId = requestAnimationFrame(tick);
+  }
+
+  // --- ZOOM UMSCHALTEN ---
+  function toggleZoom() {
+    isZoomed = !isZoomed;
+    const viewport = document.getElementById("svg-viewport");
+    const btn = document.getElementById("btn-toggle-zoom");
+    const txt = document.getElementById("zoom-btn-text");
+    const hint = document.getElementById("zoom-hint");
+
+    viewport.classList.toggle("zoomed", isZoomed);
+    btn.classList.toggle("active", isZoomed);
+    txt.textContent = isZoomed ? "100 %" : "Zoom";
+    hint.classList.toggle("visible", isZoomed);
+
+    if (isZoomed) {
+      setTimeout(() => panViewportForProgress(currentStep), 50);
+    }
+  }
+
+  // --- EVENT-LISTENER ---
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    if (isPlaying) stopPlayback();
+    if (currentStep > 0) {
+      currentStep--;
+      updateStepUI();
+    }
+  });
+
+  document.getElementById("btn-next").addEventListener("click", () => {
+    if (isPlaying) stopPlayback();
+    if (currentStep < STEPS.length - 1) {
+      currentStep++;
+      updateStepUI();
+    }
+  });
+
+  document.getElementById("btn-play").addEventListener("click", () => {
+    isPlaying ? stopPlayback() : startPlayback();
+  });
+
+  document.getElementById("btn-toggle-zoom").addEventListener("click", toggleZoom);
+
+  // Doppeltippen auf die Grafik schaltet ebenfalls bequem den Zoom um
+  let lastTapTime = 0;
+  document.getElementById("svg-viewport").addEventListener("touchend", (e) => {
+    const now = Date.now();
+    if (now - lastTapTime < 300) {
+      e.preventDefault();
+      toggleZoom();
+    }
+    lastTapTime = now;
+  });
+
+  document.querySelectorAll(".step-dot").forEach(dot => {
+    dot.addEventListener("click", () => {
+      if (isPlaying) stopPlayback();
+      currentStep = Number(dot.dataset.step);
+      updateStepUI();
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      if (isPlaying) stopPlayback();
+      if (currentStep < STEPS.length - 1) {
+        currentStep++;
+        updateStepUI();
+      }
+    } else if (e.key === "ArrowLeft") {
+      if (isPlaying) stopPlayback();
+      if (currentStep > 0) {
+        currentStep--;
+        updateStepUI();
+      }
+    } else if (e.key === " ") {
+      e.preventDefault();
+      isPlaying ? stopPlayback() : startPlayback();
+    }
+  });
+
+  document.getElementById("btn-toggle-labels").addEventListener("click", () => {
+    showLabels = !showLabels;
+    const stage = document.getElementById("svg-stage");
+    const btn = document.getElementById("btn-toggle-labels");
+    const txt = document.getElementById("label-btn-text");
+
+    stage.classList.toggle("show-labels", showLabels);
+    btn.classList.toggle("active", showLabels);
+    txt.textContent = showLabels ? "Begriffe: AN" : "Begriffe: AUS";
+  });
+
+  document.getElementById("btn-help").addEventListener("click", () => {
+    document.getElementById("modal-overlay").classList.add("open");
+  });
+
+  document.getElementById("btn-close-modal").addEventListener("click", () => {
+    document.getElementById("modal-overlay").classList.remove("open");
+  });
+
+  document.getElementById("modal-overlay").addEventListener("click", (e) => {
+    if (e.target.id === "modal-overlay") {
+      document.getElementById("modal-overlay").classList.remove("open");
+    }
+  });
+
+  // Initialisierung (auf schmalen Smartphone-Displays < 450px Zoom automatisch aktivieren für optimale Lesbarkeit)
+  if (window.innerWidth < 450) {
+    toggleZoom();
+  }
+  updateStepUI();
+</script>
+</body>
+</html>
